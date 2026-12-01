@@ -2,7 +2,16 @@
 
 Wireless hand-gesture RC car built with two Arduino Uno boards. An **MPU6050** on the glove measures hand tilt, an **NRF24L01** radio sends a one-byte command, and the car's **L298N** driver turns it into motion.
 
-<!-- Add a demo GIF or photo here: ![Demo](docs/demo.gif) -->
+![Gesture-controlled car](docs/images/car-side.jpg)
+
+## Gallery
+| | |
+|---|---|
+| ![Car, front view](docs/images/car-front.jpg) | ![Car, rear view](docs/images/car-rear.jpg) |
+| *4WD chassis with Arduino Uno and L298N driver* | *Dual battery packs for motor and logic power* |
+
+![Bench setup](docs/images/setup-overview.jpg)
+*Bench setup during development: glove-side Arduino connected to the laptop, car in the background.*
 
 ## Features
 - Tilt-based control: forward, backward, left, right, stop
@@ -87,6 +96,7 @@ firmware/
   tests/         i2c_scanner, nrf24_tx_test, nrf24_rx_test
 docs/
   troubleshooting.md
+  images/        project photos
 ```
 
 ## Tuning
@@ -101,6 +111,7 @@ See [docs/troubleshooting.md](docs/troubleshooting.md). Quick checks:
 ## Known limitations
 - `ENB` is on D8, which has no hardware PWM on the Uno, so Motor B speed is effectively on/off. Move ENB to D5 (and IN2 to D8) for true speed control.
 - One-way link: no feedback from the car to the glove.
+- The ultrasonic sensor and servo mounted on the chassis are not used by this firmware yet.
 
 ## Roadmap
 - [ ] Proportional speed from tilt angle
